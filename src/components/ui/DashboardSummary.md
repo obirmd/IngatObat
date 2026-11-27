@@ -9,12 +9,12 @@ CSS variables in `src/app/globals.css`.
 
 ### Props
 
-| Prop | Type | Default | Meaning |
-| --- | --- | --- | --- |
-| `percentageOnTime` | `number` | — | 0–100. Rounded with `Math.round` for display. |
-| `totalMissed` | `number` | — | Total missed doses over 7 days. |
-| `mostMissedMedicine` | `string` | — | Name of the most frequently missed medicine. |
-| `onRefresh` | `() => void` | `undefined` | Optional refresh handler. |
+| Prop                 | Type         | Default     | Meaning                                       |
+| -------------------- | ------------ | ----------- | --------------------------------------------- |
+| `percentageOnTime`   | `number`     | —           | 0–100. Rounded with `Math.round` for display. |
+| `totalMissed`        | `number`     | —           | Total missed doses over 7 days.               |
+| `mostMissedMedicine` | `string`     | —           | Name of the most frequently missed medicine.  |
+| `onRefresh`          | `() => void` | `undefined` | Optional refresh handler.                     |
 
 ---
 
@@ -39,13 +39,13 @@ Three equal columns on `md+`, stacked on mobile:
 
 ## 3. Typography
 
-| Element | Class | Token |
-| --- | --- | --- |
-| Stat label | `text-sm font-medium` | `--font-size-sm` |
-| Percentage value | `text-xl font-bold` | `--font-size-xl` (24px / 28px lansia) |
-| Missed count value | `text-xl font-bold text-error` | `--font-size-xl` |
-| Most-missed name | `text-lg font-semibold` | `--font-size-lg` |
-| Sub-label | `text-sm` | `--font-size-sm` |
+| Element            | Class                          | Token                                 |
+| ------------------ | ------------------------------ | ------------------------------------- |
+| Stat label         | `text-sm font-medium`          | `--font-size-sm`                      |
+| Percentage value   | `text-xl font-bold`            | `--font-size-xl` (24px / 28px lansia) |
+| Missed count value | `text-xl font-bold text-error` | `--font-size-xl`                      |
+| Most-missed name   | `text-lg font-semibold`        | `--font-size-lg`                      |
+| Sub-label          | `text-sm`                      | `--font-size-sm`                      |
 
 The percentage is the largest emphasis (`text-xl`, the design system's biggest
 token) — larger than the medicine name by one weight step and uses
@@ -90,12 +90,12 @@ value = `${percentage}%`
 
 No branching — variables swap under `.mode-lansia`:
 
-| Token | Default | `.mode-lansia` |
-| --- | --- | --- |
-| `--font-size-xl` | 24px | 28px |
-| `--font-size-lg` | 18px | 22px |
-| `--font-size-sm` | 14px | 18px |
-| `--color-error` | #dc2626 | #000000 |
+| Token            | Default | `.mode-lansia` |
+| ---------------- | ------- | -------------- |
+| `--font-size-xl` | 24px    | 28px           |
+| `--font-size-lg` | 18px    | 22px           |
+| `--font-size-sm` | 14px    | 18px           |
+| `--color-error`  | #dc2626 | #000000        |
 
 Numbers stay legible and high-contrast in both modes.
 

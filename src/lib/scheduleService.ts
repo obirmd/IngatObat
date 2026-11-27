@@ -18,8 +18,8 @@ export interface UpdateScheduleInput {
     instruction: string
     daysOfWeek: string[]
     active: boolean
-    startDate: Date
-    endDate: Date
+    startDate: Date | null
+    endDate: Date | null
   }>
 }
 

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
+import { apiError } from '@/lib/apiErrors'
 
 export async function GET() {
   try {
@@ -12,15 +13,7 @@ export async function GET() {
       serverTime: new Date().toISOString(),
     })
   } catch (error) {
-    return NextResponse.json(
-      {
-        status: 'error',
-        service: 'ingatobat-api',
-        database: 'disconnected',
-        serverTime: new Date().toISOString(),
-        error: error instanceof Error ? error.message : String(error),
-      },
-      { status: 503 }
-    )
+    console.error('[api] health.check:', error)
+    return apiError('Layanan sementara tidak tersedia', 503, 'SERVICE_UNAVAILABLE')
   }
 }

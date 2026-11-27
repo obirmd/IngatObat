@@ -9,6 +9,7 @@ export const MAX_FAMILY_LINKS_PER_ELDERLY = 5
 export interface CreateFamilyLinkInput {
   elderlyId: string
   userId: string
+  invitedBy?: string
   inviteCode: string
   relation: string
 }
@@ -51,9 +52,11 @@ export class FamilyLinkService {
         data: {
           elderlyId: data.elderlyId,
           userId: data.userId,
+          invitedBy: data.invitedBy ?? data.userId,
           inviteCode: data.inviteCode,
           relation: data.relation,
           status: LinkStatus.pending,
+          expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
         },
       })
 
@@ -61,6 +64,7 @@ export class FamilyLinkService {
         ok: true,
         link: {
           ...created,
+          userId: created.userId!,
           createdAt: created.createdAt.toISOString(),
           status: 'pending' as const,
         },

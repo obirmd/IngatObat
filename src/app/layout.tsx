@@ -2,8 +2,13 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'IngatObat',
-  description: 'Aplikasi pengingat minum obat',
+  title: { default: 'IngatObat', template: '%s · IngatObat' },
+  description: 'Catatan obat dan jadwal minum untuk keluarga dan lansia.',
+  icons: {
+    icon: [{ url: '/favicon.png', type: 'image/png', sizes: '512x512' }],
+    shortcut: '/favicon.png',
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

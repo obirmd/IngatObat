@@ -71,7 +71,11 @@ const ID = {
 
 const DEMO_EMAILS = ['keluarga.demo@ingatobat.test', 'lansia.demo@ingatobat.test']
 const DEMO_INVITE_CODE = 'DEMO-FAMILY-001'
-const DEMO_PASSWORD = 'password123'
+const DEMO_PASSWORD = process.env.DEMO_SEED_PASSWORD
+if (!DEMO_PASSWORD) {
+  console.error('DEMO_SEED_PASSWORD is required; configure it in the environment before seeding')
+  process.exit(1)
+}
 
 // Fixed ISO 8601 timestamps (UTC), matching @db.Timestamp(6) / @db.Date semantics.
 const NOW = new Date('2026-11-27T00:00:00.000Z')
@@ -85,10 +89,14 @@ async function cleanup(tx) {
     where: { OR: [{ id: ID.log1 }, { elderlyId: ID.elderlyProfile }] },
   })
   await tx.medicationSchedule.deleteMany({
-    where: { OR: [{ id: ID.schedule1 }, { medicationId: { in: [ID.medication1, ID.medication2] } }] },
+    where: {
+      OR: [{ id: ID.schedule1 }, { medicationId: { in: [ID.medication1, ID.medication2] } }],
+    },
   })
   await tx.medication.deleteMany({
-    where: { OR: [{ id: { in: [ID.medication1, ID.medication2] } }, { elderlyId: ID.elderlyProfile }] },
+    where: {
+      OR: [{ id: { in: [ID.medication1, ID.medication2] } }, { elderlyId: ID.elderlyProfile }],
+    },
   })
   await tx.familyLink.deleteMany({
     where: { OR: [{ id: ID.familyLink }, { inviteCode: DEMO_INVITE_CODE }] },
@@ -97,13 +105,15 @@ async function cleanup(tx) {
     where: { OR: [{ id: ID.elderlyProfile }, { userId: ID.elderlyUser }] },
   })
   await tx.user.deleteMany({
-    where: { OR: [{ id: { in: [ID.familyUser, ID.elderlyUser] } }, { email: { in: DEMO_EMAILS } }] },
+    where: {
+      OR: [{ id: { in: [ID.familyUser, ID.elderlyUser] } }, { email: { in: DEMO_EMAILS } }],
+    },
   })
 }
 
 async function main() {
   console.log('Seeding demo data...')
-  const passwordHash = await bcrypt.hash(DEMO_PASSWORD, 10)
+  const passwordHash = await bcrypt.hash(DEMO_PASSWORD, 12)
 
   await prisma.$transaction(async (tx) => {
     await cleanup(tx)
@@ -153,6 +163,7 @@ async function main() {
         id: ID.familyLink,
         elderlyId: ID.elderlyProfile,
         userId: ID.familyUser,
+        invitedBy: ID.familyUser,
         inviteCode: DEMO_INVITE_CODE,
         status: 'active',
         relation: 'anak',
@@ -169,7 +180,7 @@ async function main() {
           name: 'Paracetamol',
           dosage: '500 mg',
           stockTablets: 30,
-          packagePhoto: null,
+          photoUrl: null,
           createdAt: NOW,
         },
         {
@@ -178,7 +189,7 @@ async function main() {
           name: 'Amlodipine',
           dosage: '5 mg',
           stockTablets: 20,
-          packagePhoto: null,
+          photoUrl: null,
           createdAt: NOW,
         },
       ],

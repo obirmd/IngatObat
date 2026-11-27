@@ -36,5 +36,6 @@
     "coverage/",
     "*.config.*",
     "prisma.config.ts"
-  ]
+  ],
+  "overrides": [{ "files": ["*.cjs"], "rules": { "@typescript-eslint/no-require-imports": "off" } }]
 }

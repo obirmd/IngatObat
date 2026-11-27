@@ -10,21 +10,21 @@ variables in `src/app/globals.css`.
 
 ### Props
 
-| Prop | Type | Default | Meaning |
-| --- | --- | --- | --- |
-| `escalations` | `EscalationItem[]` | — | Escalated items, newest first. |
-| `error` | `string` | `undefined` | When set, renders the error state. |
+| Prop            | Type                                 | Default     | Meaning                                            |
+| --------------- | ------------------------------------ | ----------- | -------------------------------------------------- |
+| `escalations`   | `EscalationItem[]`                   | —           | Escalated items, newest first.                     |
+| `error`         | `string`                             | `undefined` | When set, renders the error state.                 |
 | `onAcknowledge` | `(reason: EscalationReason) => void` | `undefined` | Shown as a "Setujui" button per row when provided. |
-| `onRetry` | `() => void` | `undefined` | Retry handler for the error state. |
+| `onRetry`       | `() => void`                         | `undefined` | Retry handler for the error state.                 |
 
 `EscalationItem`:
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `medicineName` | `string` | Medicine that was missed. |
-| `timeMissed` | `string` | Scheduled time that was missed, e.g. "20:00". |
-| `reason` | `'lupa' \| 'mual' \| 'obat habis'` | Escalation reason. |
-| `timeAgo` | `string` | Relative time, e.g. "2 jam lalu". |
+| Field          | Type                               | Meaning                                       |
+| -------------- | ---------------------------------- | --------------------------------------------- |
+| `medicineName` | `string`                           | Medicine that was missed.                     |
+| `timeMissed`   | `string`                           | Scheduled time that was missed, e.g. "20:00". |
+| `reason`       | `'lupa' \| 'mual' \| 'obat habis'` | Escalation reason.                            |
+| `timeAgo`      | `string`                           | Relative time, e.g. "2 jam lalu".             |
 
 ---
 
@@ -43,7 +43,7 @@ variables in `src/app/globals.css`.
 
 - List container: `space-y-2`; outer wrapper `space-y-3`.
 - Row: `flex items-start gap-3`, card shell `rounded-card border bg-surface
-  p-4 shadow-sm`.
+p-4 shadow-sm`.
 - Icon block: `h-12 w-12 rounded-input bg-muted`, `aria-hidden="true"`; glyph
   depends on reason: `lupa → ❓`, `mual → 🤢`, `obat habis → 💊`.
 - Header row: `flex flex-wrap items-start justify-between gap-2` — name left,
@@ -53,13 +53,13 @@ variables in `src/app/globals.css`.
 
 ## 3. Typography
 
-| Element | Class | Token |
-| --- | --- | --- |
-| Medicine name | `text-sm font-medium` | `--font-size-sm` |
-| Time missed | `text-sm` | `--font-size-sm` |
-| Time ago | `text-xs` | Tailwind `text-xs` (relative-time hint, de-emphasized) |
-| Reason badge | `text-sm font-medium` | from `BadgeStatus` |
-| Row action | `text-sm` | `Button` override |
+| Element       | Class                 | Token                                                  |
+| ------------- | --------------------- | ------------------------------------------------------ |
+| Medicine name | `text-sm font-medium` | `--font-size-sm`                                       |
+| Time missed   | `text-sm`             | `--font-size-sm`                                       |
+| Time ago      | `text-xs`             | Tailwind `text-xs` (relative-time hint, de-emphasized) |
+| Reason badge  | `text-sm font-medium` | from `BadgeStatus`                                     |
+| Row action    | `text-sm`             | `Button` override                                      |
 
 ---
 
@@ -67,11 +67,11 @@ variables in `src/app/globals.css`.
 
 Reason → `BadgeStatus` status → token pair:
 
-| Reason | Badge label | Status used | Classes | Token |
-| --- | --- | --- | --- | --- |
-| `lupa` | Lupa | `terlewat` | `bg-error text-error-foreground` | red (lansia: black) |
-| `mual` | Mual | `menunggu` | `bg-primary text-primary-foreground` | primary (lansia: black) |
-| `obat habis` | Obat habis | `dibatasi-lewati` | `bg-snooze text-snooze-foreground` | amber (lansia: black) |
+| Reason       | Badge label | Status used       | Classes                              | Token                   |
+| ------------ | ----------- | ----------------- | ------------------------------------ | ----------------------- |
+| `lupa`       | Lupa        | `terlewat`        | `bg-error text-error-foreground`     | red (lansia: black)     |
+| `mual`       | Mual        | `menunggu`        | `bg-primary text-primary-foreground` | primary (lansia: black) |
+| `obat habis` | Obat habis  | `dibatasi-lewati` | `bg-snooze text-snooze-foreground`   | amber (lansia: black)   |
 
 The human label is passed via `children` so Indonesian casing is controlled by
 `REASON_LABEL`; color still comes from `BadgeStatus`. Pill geometry:
@@ -102,7 +102,9 @@ When `error` is set:
   <p className="text-base text-error">{error}</p>
   {onRetry && (
     <div className="mt-4">
-      <Button variant="snooze" onClick={onRetry}>Coba lagi</Button>
+      <Button variant="snooze" onClick={onRetry}>
+        Coba lagi
+      </Button>
     </div>
   )}
 </div>
@@ -116,12 +118,12 @@ Error text uses `text-error`; retry reuses the shared `Button`.
 
 No branching — `.mode-lansia` swaps variables:
 
-| Token | Default | `.mode-lansia` |
-| --- | --- | --- |
-| `--font-size-sm` | 14px | 18px |
-| `--font-size-base` | 16px | 20px |
-| `--button-min-height` | 44px | 64px |
-| `--color-error` / primary / snooze | colored | `#000000` |
+| Token                              | Default | `.mode-lansia` |
+| ---------------------------------- | ------- | -------------- |
+| `--font-size-sm`                   | 14px    | 18px           |
+| `--font-size-base`                 | 16px    | 20px           |
+| `--button-min-height`              | 44px    | 64px           |
+| `--color-error` / primary / snooze | colored | `#000000`      |
 
 Row padding, icon size, and hit targets stay ≥ 44px; the acknowledge button
 inherits the 64px minimum in lansia mode.

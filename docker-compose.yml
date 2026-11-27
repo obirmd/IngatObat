@@ -3,7 +3,7 @@ version: '3.9'
 services:
   app:
     build: .
-    command: npm run dev
+    command: npm run dev:container
     env_file:
       - .env
     environment:

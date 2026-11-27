@@ -48,14 +48,14 @@ flowchart TD
 
 ### Ringkasan Titik Keputusan
 
-| Titik | Kondisi | Aksi |
-|-------|---------|------|
-| Register | Email sudah terdaftar | Tampilkan error "Email sudah digunakan" |
-| Register | Password terlalu lemah | Tampilkan error "Password terlalu lemah" |
-| Jadwal | Waktu pengingat tiba | Tampilkan layar pengingat penuh ke lansia |
-| Konfirmasi | Tidak ada respons dalam 30 menit | Push notifikasi "Terlewat" ke keluarga |
-| Stok | Sisa tablet ≤ 3 hari | Tampilkan banner Low Stock Alert di dashboard |
-| Sudah Minum hari ini | Tombol diklik lagi | Tombol nonaktif (sudah dikonfirmasi hari ini) |
+| Titik                | Kondisi                          | Aksi                                          |
+| -------------------- | -------------------------------- | --------------------------------------------- |
+| Register             | Email sudah terdaftar            | Tampilkan error "Email sudah digunakan"       |
+| Register             | Password terlalu lemah           | Tampilkan error "Password terlalu lemah"      |
+| Jadwal               | Waktu pengingat tiba             | Tampilkan layar pengingat penuh ke lansia     |
+| Konfirmasi           | Tidak ada respons dalam 30 menit | Push notifikasi "Terlewat" ke keluarga        |
+| Stok                 | Sisa tablet ≤ 3 hari             | Tampilkan banner Low Stock Alert di dashboard |
+| Sudah Minum hari ini | Tombol diklik lagi               | Tombol nonaktif (sudah dikonfirmasi hari ini) |
 
 ---
 
@@ -360,46 +360,46 @@ Banner: "Sisa obat tinggal 3 hari", CTA "Isi Ulang".
 
 ### Palet Warna
 
-| Token | Nilai | Digunakan untuk |
-|-------|-------|-----------------|
-| primary | `#3B82F6` (blue-500) | Tombol utama, tautan aktif, badge primary |
-| success | `#10B981` (emerald-500) | Tombol "Sudah Minum", status terpenuhi |
-| warning | `#F59E0B` (amber-500) | Banner low stock, peringatan |
-| error | `#EF4444` (red-500) | Tombol "Lewati", error state, status terlewat |
-| background | `gray-50` (`#F9FAFB`) | Laman utama |
-| card | `white` (`#FFFFFF`) | Kartu obat, modal, panel |
-| text normal | `text-gray-900` | Teks utama |
-| text dark mode | `text-gray-100` | Teks utama di mode gelap |
-| high contrast | `bg-white text-black` / `bg-black text-white` | Mode Lansia |
+| Token          | Nilai                                         | Digunakan untuk                               |
+| -------------- | --------------------------------------------- | --------------------------------------------- |
+| primary        | `#3B82F6` (blue-500)                          | Tombol utama, tautan aktif, badge primary     |
+| success        | `#10B981` (emerald-500)                       | Tombol "Sudah Minum", status terpenuhi        |
+| warning        | `#F59E0B` (amber-500)                         | Banner low stock, peringatan                  |
+| error          | `#EF4444` (red-500)                           | Tombol "Lewati", error state, status terlewat |
+| background     | `gray-50` (`#F9FAFB`)                         | Laman utama                                   |
+| card           | `white` (`#FFFFFF`)                           | Kartu obat, modal, panel                      |
+| text normal    | `text-gray-900`                               | Teks utama                                    |
+| text dark mode | `text-gray-100`                               | Teks utama di mode gelap                      |
+| high contrast  | `bg-white text-black` / `bg-black text-white` | Mode Lansia                                   |
 
 ### Tipografi
 
-| Elemen | Kelas Tailwind |
-|--------|---------------|
-| Heading | `font-semibold` |
-| Body | `text-base` |
-| Reminder besar | `text-3xl` |
-| Tombol | `text-lg font-medium` |
-| Mode Lansia teks | `text-4xl` |
+| Elemen             | Kelas Tailwind                 |
+| ------------------ | ------------------------------ |
+| Heading            | `font-semibold`                |
+| Body               | `text-base`                    |
+| Reminder besar     | `text-3xl`                     |
+| Tombol             | `text-lg font-medium`          |
+| Mode Lansia teks   | `text-4xl`                     |
 | Mode Lansia tombol | `h-20` (min-touch target 64px) |
 
 ### Spacing & Layout
 
-| Elemen | Kelas Tailwind |
-|--------|---------------|
-| Padding section | `p-4`, `p-6` |
-| Gap antar elemen | `gap-4` |
-| Konten pusat | `max-w-2xl mx-auto` |
+| Elemen           | Kelas Tailwind      |
+| ---------------- | ------------------- |
+| Padding section  | `p-4`, `p-6`        |
+| Gap antar elemen | `gap-4`             |
+| Konten pusat     | `max-w-2xl mx-auto` |
 
 ### Tombol
 
-| Variasi | Kelas |
-|---------|-------|
-| Tombol standar | `rounded-full min-h-12 px-6` |
-| Tombol lansia | `rounded-full h-20 min-h-[64px] px-8 text-lg font-medium` |
-| Sudah Minum | `bg-success text-white` |
-| Lewati | `bg-error text-white` |
-| Snooze | Tautan teks, tanpa latar |
+| Variasi        | Kelas                                                     |
+| -------------- | --------------------------------------------------------- |
+| Tombol standar | `rounded-full min-h-12 px-6`                              |
+| Tombol lansia  | `rounded-full h-20 min-h-[64px] px-8 text-lg font-medium` |
+| Sudah Minum    | `bg-success text-white`                                   |
+| Lewati         | `bg-error text-white`                                     |
+| Snooze         | Tautan teks, tanpa latar                                  |
 
 ### Kontras & Aksesibilitas (WCAG AA Lansia)
 
@@ -416,4 +416,4 @@ Banner: "Sisa obat tinggal 3 hari", CTA "Isi Ulang".
 
 ---
 
-*Dokumen ini siap disimpan sebagai referensi desain untuk tim pengembangan IngatObat.*
+_Dokumen ini siap disimpan sebagai referensi desain untuk tim pengembangan IngatObat._

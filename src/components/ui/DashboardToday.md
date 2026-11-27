@@ -10,21 +10,21 @@ variables in `src/app/globals.css`.
 
 ### Props
 
-| Prop | Type | Default | Meaning |
-| --- | --- | --- | --- |
-| `medicines` | `DashboardTodayMedicine[]` | — | Today's schedule, ordered by time. |
-| `error` | `string` | `undefined` | When set, renders the error state instead of the list. |
-| `onRetry` | `() => void` | `undefined` | Retry handler shown in error state. |
+| Prop        | Type                       | Default     | Meaning                                                |
+| ----------- | -------------------------- | ----------- | ------------------------------------------------------ |
+| `medicines` | `DashboardTodayMedicine[]` | —           | Today's schedule, ordered by time.                     |
+| `error`     | `string`                   | `undefined` | When set, renders the error state instead of the list. |
+| `onRetry`   | `() => void`               | `undefined` | Retry handler shown in error state.                    |
 
 `DashboardTodayMedicine`:
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `name` | `string` | Medicine name (bold, `text-lg`). |
-| `dosage` | `string` | e.g. "1 tablet 500mg". |
-| `time` | `string` | Scheduled time, e.g. "08:00". |
-| `lastTaken` | `string` | Last taken time, e.g. "08:05" or "—". |
-| `status` | `'sudah-minum' \| 'menunggu' \| 'terlewat' \| 'dibatasi-lewati'` | Badge status. |
+| Field       | Type                                                             | Meaning                               |
+| ----------- | ---------------------------------------------------------------- | ------------------------------------- |
+| `name`      | `string`                                                         | Medicine name (bold, `text-lg`).      |
+| `dosage`    | `string`                                                         | e.g. "1 tablet 500mg".                |
+| `time`      | `string`                                                         | Scheduled time, e.g. "08:00".         |
+| `lastTaken` | `string`                                                         | Last taken time, e.g. "08:05" or "—". |
+| `status`    | `'sudah-minum' \| 'menunggu' \| 'terlewat' \| 'dibatasi-lewati'` | Badge status.                         |
 
 ---
 
@@ -57,12 +57,12 @@ variables in `src/app/globals.css`.
 
 ## 3. Typography
 
-| Element | Class | Token |
-| --- | --- | --- |
-| Medicine name | `text-lg font-semibold` | `--font-size-lg` (18px / 22px lansia) |
-| Dosage | `text-base` | `--font-size-base` (16px / 20px lansia) |
-| Time / last taken | `text-sm` | `--font-size-sm` (14px / 18px lansia) |
-| Badge label | `text-sm font-medium` | from `BadgeStatus` |
+| Element           | Class                   | Token                                   |
+| ----------------- | ----------------------- | --------------------------------------- |
+| Medicine name     | `text-lg font-semibold` | `--font-size-lg` (18px / 22px lansia)   |
+| Dosage            | `text-base`             | `--font-size-base` (16px / 20px lansia) |
+| Time / last taken | `text-sm`               | `--font-size-sm` (14px / 18px lansia)   |
+| Badge label       | `text-sm font-medium`   | from `BadgeStatus`                      |
 
 ---
 
@@ -79,12 +79,12 @@ variables in `src/app/globals.css`.
 
 `BadgeStatus` maps status → token pair (see `BadgeStatus.tsx`):
 
-| Status | Label | Classes | Token pair |
-| --- | --- | --- | --- |
-| `sudah-minum` | Sudah Minum | `bg-success text-success-foreground` | green (lansia: black) |
-| `menunggu` | Menunggu | `bg-primary text-primary-foreground` | primary blue (lansia: black) |
-| `terlewat` | Terlewat | `bg-error text-error-foreground` | red (lansia: black) |
-| `dibatasi-lewati` | Lewati | `bg-snooze text-snooze-foreground` | amber (lansia: black) |
+| Status            | Label       | Classes                              | Token pair                   |
+| ----------------- | ----------- | ------------------------------------ | ---------------------------- |
+| `sudah-minum`     | Sudah Minum | `bg-success text-success-foreground` | green (lansia: black)        |
+| `menunggu`        | Menunggu    | `bg-primary text-primary-foreground` | primary blue (lansia: black) |
+| `terlewat`        | Terlewat    | `bg-error text-error-foreground`     | red (lansia: black)          |
+| `dibatasi-lewati` | Lewati      | `bg-snooze text-snooze-foreground`   | amber (lansia: black)        |
 
 Pill geometry: `rounded-badge px-3 py-1 text-sm font-medium`.
 
@@ -113,7 +113,9 @@ When `error` is set:
   <p className="text-base text-error">{error}</p>
   {onRetry && (
     <div className="mt-4">
-      <Button variant="snooze" onClick={onRetry}>Coba lagi</Button>
+      <Button variant="snooze" onClick={onRetry}>
+        Coba lagi
+      </Button>
     </div>
   )}
 </div>
@@ -128,11 +130,11 @@ Error text uses `text-error`; retry uses the shared `Button`.
 No component-level branching — `globals.css` swaps CSS variables under
 `.mode-lansia`, so font sizes, touch heights, and colors scale automatically:
 
-| Token | Default | `.mode-lansia` |
-| --- | --- | --- |
-| `--font-size-base` | 16px | 20px |
-| `--font-size-lg` | 18px | 22px |
-| `--font-size-sm` | 14px | 18px |
+| Token                                        | Default | `.mode-lansia`             |
+| -------------------------------------------- | ------- | -------------------------- |
+| `--font-size-base`                           | 16px    | 20px                       |
+| `--font-size-lg`                             | 18px    | 22px                       |
+| `--font-size-sm`                             | 14px    | 18px                       |
 | `--color-success` / error / primary / snooze | colored | `#000000` (black on white) |
 
 Contrast stays ≥ 4.5:1 in both modes because lansia swaps to black-on-white.

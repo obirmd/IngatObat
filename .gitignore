@@ -12,6 +12,9 @@
 
 # production
 /build
+/uploads/
+/public/uploads/*.jpg
+/public/uploads/*.png
 
 # misc
 .DS_Store

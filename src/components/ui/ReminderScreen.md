@@ -12,17 +12,17 @@ and reuses Tailwind tokens from `tailwind.config.js` + CSS variables in
 
 ### Props
 
-| Prop | Type | Default | Meaning |
-| --- | --- | --- | --- |
-| `medicineName` | `string` | — | Name of the medicine (uppercase, bold, `text-4xl`). |
-| `dosage` | `string` | — | Dosage instruction (big, `text-2xl`). |
-| `time` | `string` | — | Reminder time. |
-| `foodRule` | `'before' \| 'after' \| 'empty'` | — | Food rule alert. |
-| `imagePlaceholder?` | `string` | `undefined` | Pill/icon placeholder (default `💊`). |
-| `onConfirm` | `(timestamp: number) => void` | — | Called with `Date.now()` on "Sudah Minum". |
-| `onSkip` | `(reason: string) => void` | — | Called with reason on "Lewati". |
-| `isConfirmed?` | `boolean` | `false` | When true, buttons disabled + "Sudah dikonfirmasi hari ini" shown. |
-| `isSnoozed?` | `boolean` | `false` | **Unused** in the component — parent owns snooze state. |
+| Prop                | Type                             | Default     | Meaning                                                            |
+| ------------------- | -------------------------------- | ----------- | ------------------------------------------------------------------ |
+| `medicineName`      | `string`                         | —           | Name of the medicine (uppercase, bold, `text-4xl`).                |
+| `dosage`            | `string`                         | —           | Dosage instruction (big, `text-2xl`).                              |
+| `time`              | `string`                         | —           | Reminder time.                                                     |
+| `foodRule`          | `'before' \| 'after' \| 'empty'` | —           | Food rule alert.                                                   |
+| `imagePlaceholder?` | `string`                         | `undefined` | Pill/icon placeholder (default `💊`).                              |
+| `onConfirm`         | `(timestamp: number) => void`    | —           | Called with `Date.now()` on "Sudah Minum".                         |
+| `onSkip`            | `(reason: string) => void`       | —           | Called with reason on "Lewati".                                    |
+| `isConfirmed?`      | `boolean`                        | `false`     | When true, buttons disabled + "Sudah dikonfirmasi hari ini" shown. |
+| `isSnoozed?`        | `boolean`                        | `false`     | **Unused** in the component — parent owns snooze state.            |
 
 > Note: the original spec wrote `onConfirm: () => void` and `onSkip: () => void`.
 > The behavior ("calls onConfirm timestamp", "onSkip reason") requires arguments,
@@ -45,13 +45,13 @@ flowchart TD
   B -->|Snooze 10 min| B
 ```
 
-| State | Meaning |
-| --- | --- |
-| `Idle` | Panel mounted, before any action. |
-| `Active` | Same as `Idle` for the UI; buttons ready. |
-| `Confirmed` | "Sudah Minum" pressed → `isConfirmed` prop true → buttons disabled + "Sudah dikonfirmasi hari ini". |
-| `Skipped` | "Lewati" pressed → `onSkip('user-skip')` → internal `justSkipped` → buttons disabled + "Telah dilewati hari ini". |
-| `Snoozed` | "Snooze 10 menit" clicked → parent reschedules + re-mounts panel. Toggles back to `Active`. |
+| State       | Meaning                                                                                                           |
+| ----------- | ----------------------------------------------------------------------------------------------------------------- |
+| `Idle`      | Panel mounted, before any action.                                                                                 |
+| `Active`    | Same as `Idle` for the UI; buttons ready.                                                                         |
+| `Confirmed` | "Sudah Minum" pressed → `isConfirmed` prop true → buttons disabled + "Sudah dikonfirmasi hari ini".               |
+| `Skipped`   | "Lewati" pressed → `onSkip('user-skip')` → internal `justSkipped` → buttons disabled + "Telah dilewati hari ini". |
+| `Snoozed`   | "Snooze 10 menit" clicked → parent reschedules + re-mounts panel. Toggles back to `Active`.                       |
 
 - Escape key: **not handled** — full-screen reminder must not close.
 - Focus: first button autofocuses on mount (per accessibility requirement).
@@ -96,32 +96,36 @@ flowchart TD
 ## 4. Cleanup rules
 
 ### Typography
+
 - `font-size-base` = `16px` (default) / `20px` (`.mode-lansia`).
 - `text-4xl` for the medicine name — double-check it stays legible at `20px`
   root by testing at `mode-lansia` with `text-5xl` fallback if needed.
 - `text-2xl` for dosage; `text-xl` for time and food-rule alerts.
 
 ### Spacing
+
 - Panel padding `p-4` (default) / `p-6` in `.mode-lansia` (per design tokens).
 - Left column: `gap-4`; right column: `gap-4`.
 - Buttons: `h-20` (5rem) = 80px ≥ `--button-min-height` 64px in lansia mode.
 - Sibling gap `gap-6` on the outer grid; `gap-4` on inner columns.
 
 ### Contrast (min 4.5:1 for text, 3:1 for non-text)
-| Pair | Tokens | Contrast | Pass? |
-| --- | --- | --- | --- |
-| Primary text on surface | `--color-surface-foreground` #111827 on `--color-surface` #fff | ~15:1 | ✅ |
-| Success text on success bg | `--color-success` #16a34a on `--color-success-foreground` #fff | ~5.8:1 | ✅ |
-| Error text on error bg | `--color-error` #dc2626 on `--color-error-foreground` #fff | ~5.4:1 | ✅ |
-| Success text on error bg | `--color-error` #dc2626 on `--color-success-foreground` #fff | ~5.4:1 | ✅ |
-| Muted text on surface | `--color-muted-foreground` #4b5563 on `--color-surface` #fff | ~4.6:1 | ✅ |
-| Alerts on lansia | `--color-surface` on `--color-surface-foreground` (swapped) | 15:1 | ✅ |
+
+| Pair                       | Tokens                                                         | Contrast | Pass? |
+| -------------------------- | -------------------------------------------------------------- | -------- | ----- |
+| Primary text on surface    | `--color-surface-foreground` #111827 on `--color-surface` #fff | ~15:1    | ✅    |
+| Success text on success bg | `--color-success` #16a34a on `--color-success-foreground` #fff | ~5.8:1   | ✅    |
+| Error text on error bg     | `--color-error` #dc2626 on `--color-error-foreground` #fff     | ~5.4:1   | ✅    |
+| Success text on error bg   | `--color-error` #dc2626 on `--color-success-foreground` #fff   | ~5.4:1   | ✅    |
+| Muted text on surface      | `--color-muted-foreground` #4b5563 on `--color-surface` #fff   | ~4.6:1   | ✅    |
+| Alerts on lansia           | `--color-surface` on `--color-surface-foreground` (swapped)    | 15:1     | ✅    |
 
 In `.mode-lansia` the CSS variables swap foreground/background, so the same
 classes produce high-contrast black-on-white. The component relies on token
 tokens only, so it automatically inherits lansia contrast.
 
 ### Button target size
+
 - `--button-min-height` = 44px (default) / 64px (`.mode-lansia`).
 - Buttons always `h-20` (80px), which is ≥ both. No reliance on the token value
   alone — hard `h-20` guarantees target minimum.
@@ -154,7 +158,7 @@ const actionLabel = isConfirmed
     : null
 ```
 
- The `disabled` attribute on both buttons plus `disabled:opacity-50` is
+The `disabled` attribute on both buttons plus `disabled:opacity-50` is
 applied when `isConfirmed` is true.
 
 ---
