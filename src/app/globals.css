@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-size-base: 16px;
+  --font-size-sm: 14px;
+  --font-size-lg: 18px;
+  --font-size-xl: 24px;
+  --line-height-base: 1.5;
+
+  --button-min-height: 44px;
+  --input-min-height: 44px;
+  --spacing-touch: 12px;
+
+  --color-primary: #2563eb;
+  --color-primary-foreground: #ffffff;
+  --color-success: #16a34a;
+  --color-success-foreground: #ffffff;
+  --color-error: #dc2626;
+  --color-error-foreground: #ffffff;
+  --color-snooze: #d97706;
+  --color-snooze-foreground: #ffffff;
+
+  --color-surface: #ffffff;
+  --color-surface-foreground: #111827;
+  --color-muted: #f3f4f6;
+  --color-muted-foreground: #4b5563;
+  --color-border: #d1d5db;
+  --color-ring: #2563eb;
+
+  --radius-card: 12px;
+  --radius-button: 10px;
+  --radius-input: 10px;
+  --radius-badge: 9999px;
+}
+
+.mode-lansia {
+  --font-size-base: 20px;
+  --font-size-sm: 18px;
+  --font-size-lg: 22px;
+  --font-size-xl: 28px;
+  --line-height-base: 1.6;
+
+  --button-min-height: 64px;
+  --input-min-height: 64px;
+  --spacing-touch: 16px;
+
+  --color-primary: #000000;
+  --color-primary-foreground: #ffffff;
+  --color-success: #000000;
+  --color-success-foreground: #ffffff;
+  --color-error: #000000;
+  --color-error-foreground: #ffffff;
+  --color-snooze: #000000;
+  --color-snooze-foreground: #ffffff;
+
+  --color-surface: #ffffff;
+  --color-surface-foreground: #000000;
+  --color-muted: #ffffff;
+  --color-muted-foreground: #000000;
+  --color-border: #000000;
+  --color-ring: #000000;
+}
+
+@layer base {
+  html {
+    font-size: var(--font-size-base);
+  }
+
+  body {
+    color: var(--color-surface-foreground);
+    background: var(--color-muted);
+    line-height: var(--line-height-base);
+  }
+
+  .mode-lansia body,
+  body.mode-lansia {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  *:focus-visible {
+    outline: 3px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}

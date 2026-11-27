@@ -1,0 +1,188 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  family
+  elderly
+  caregiver
+}
+
+enum LinkStatus {
+  pending
+  active
+}
+
+model User {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email        String   @unique @db.VarChar(255)
+  name         String   @db.VarChar(100)
+  phone        String   @db.VarChar(20)
+  passwordHash String   @map("password_hash") @db.VarChar(255)
+  role         Role
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+
+  elderlyProfile  ElderlyProfile?  @relation("UserElderlyProfile")
+  createdProfiles ElderlyProfile[] @relation("ProfileCreatedBy")
+  invitations     FamilyLink[]     @relation("FamilyLinkInviter")
+  pushSubscriptions PushSubscription[]
+
+  @@map("users")
+}
+
+model ElderlyProfile {
+  id             String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId         String   @unique @map("user_id") @db.Uuid
+  name           String   @db.VarChar(100)
+  birthDate      DateTime @map("birth_date") @db.Date
+  allergies      String?  @db.Text
+  doctorNote     String?  @map("doctor_note")   @db.Text
+  emergencyPhone String? @map("emergency_phone") @db.VarChar(20)
+  createdBy      String?  @map("created_by") @db.Uuid
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+
+  user        User         @relation("UserElderlyProfile", fields: [userId], references: [id], onDelete: Cascade)
+  creator     User?      @relation("ProfileCreatedBy", fields: [createdBy], references: [id])
+  familyLinks FamilyLink[] @relation("FamilyLinkElderly")
+  medications Medication[] @relation("MedicationElderly")
+  medicationLogs MedicationLog[] @relation("MedicationLogsElderly")
+
+  @@map("elderly_profiles")
+}
+
+enum Instruction {
+  before_meal
+  after_meal
+  any
+}
+enum MedicationLogStatus {
+  taken
+  missed
+  skipped
+}
+
+enum NotificationType {
+  reminder
+  missed_escalation
+  low_stock
+}
+
+
+model Medication {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  elderlyId    String   @map("elderly_id") @db.Uuid
+  name         String   @db.VarChar(100)
+  dosage       String   @db.VarChar(50)
+  stockTablets Int?     @map("stock_tablets") @db.Integer
+  packagePhoto String?  @map("package_photo") @db.VarChar(1024)
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+
+  elderly ElderlyProfile @relation("MedicationElderly", fields: [elderlyId], references: [id])
+  schedules MedicationSchedule[] @relation("MedicationScheduleMedication")
+  logs MedicationLog[] @relation("MedicationLogs")
+
+  @@map("medications")
+  @@index([elderlyId])
+}
+
+model MedicationSchedule {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  medicationId String    @map("medication_id") @db.Uuid
+  timeOfDay    String    @map("time_of_day") @db.VarChar(10)
+  instruction  Instruction @map("instruction")
+  daysOfWeek   String[]  @db.VarChar(20)
+  active       Boolean   @default(true) @map("active")
+  startDate    DateTime? @map("start_date") @db.Timestamp(6)
+  endDate      DateTime? @map("end_date") @db.Timestamp(6)
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamp(6)
+
+  medication Medication @relation("MedicationScheduleMedication", fields: [medicationId], references: [id])
+
+  @@map("medication_schedules")
+  @@index([medicationId])
+}
+
+
+model MedicationLog {
+  id               String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  medicationId     String   @map("medication_id") @db.Uuid
+  elderlyId        String   @map("elderly_id") @db.Uuid
+  status           MedicationLogStatus
+  scheduledAt      DateTime @map("scheduled_at") @db.Timestamp(6)
+  takenAt          DateTime? @map("taken_at") @db.Timestamp(6)
+  reasonSkipped    String?  @map("reason_skipped") @db.Text
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+
+  medication       Medication @relation("MedicationLogs", fields: [medicationId], references: [id])
+  elderly          ElderlyProfile @relation("MedicationLogsElderly", fields: [elderlyId], references: [id])
+
+  @@index([elderlyId])
+  @@index([scheduledAt])
+  @@map("medication_logs")
+}
+
+model Notification {
+  id                String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  recipientId       String   @map("recipient_id") @db.Uuid
+  type              NotificationType
+  title             String   @db.VarChar(200)
+  message           String   @db.Text
+  scheduledAt       DateTime @map("scheduled_at") @db.Timestamp(6)
+  relatedMedicationId String? @map("related_medication_id") @db.Uuid
+  relatedLogId      String? @map("related_log_id") @db.Uuid
+  read              Boolean  @default(false) @map("read")
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+
+  @@index([scheduledAt])
+  @@index([recipientId])
+  @@map("notifications")
+}
+
+model FamilyLink {
+  id         String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  elderlyId  String     @map("elderly_id") @db.Uuid
+  userId     String     @map("user_id") @db.Uuid
+  inviteCode String     @unique @map("invite_code") @db.VarChar(20)
+  status     LinkStatus
+  relation   String     @db.VarChar(50)
+  createdAt  DateTime   @default(now()) @map("created_at") @db.Timestamp(6)
+
+  elderly ElderlyProfile @relation("FamilyLinkElderly", fields: [elderlyId], references: [id])
+  user    User           @relation("FamilyLinkInviter", fields: [userId], references: [id])
+
+  @@index([elderlyId])
+  @@index([userId])
+
+  @@map("family_links")
+}
+
+model PushSubscription {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  endpoint  String   @db.Text
+  p256dh    String   @db.Text
+  auth      String   @db.Text
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@map("push_subscriptions")
+}
+
+model ScheduleChangeHistory {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  scheduleId  String   @map("schedule_id") @db.Uuid
+  changedBy   String   @map("changed_by") @db.Uuid
+  field       String   @db.VarChar(100)
+  oldValue    String?  @map("old_value") @db.Text
+  newValue    String?  @map("new_value") @db.Text
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+
+  @@index([scheduleId])
+  @@map("schedule_change_history")
+}
